@@ -169,6 +169,7 @@ impl PartialOrd for MultiMazeNode {
 }
 
 fn solve_mazes(mazes: &Vec<Vec<Vec<char>>>) -> usize {
+    let mut visited: HashSet<Vec<(usize, usize)>> = HashSet::new();
     let mut dists: HashMap<Vec<(usize, usize)>, usize> = HashMap::new();
     let mut q: BinaryHeap<Reverse<MultiMazeNode>> = BinaryHeap::new();
     let start: Vec<(usize, usize)> = (0..mazes.len()).map(|_| (1, 1)).collect();
@@ -177,6 +178,11 @@ fn solve_mazes(mazes: &Vec<Vec<Vec<char>>>) -> usize {
     q.push(Reverse(MultiMazeNode(start, dist)));
 
     while let Some(Reverse(n)) = q.pop() {
+        if visited.contains(&n.0) {
+            continue;
+        }
+        visited.insert(n.0.clone());
+
         if n.0.iter().all(|&x| x == get_exit(&mazes[0])) {
             return *dists.get(&n.0).unwrap();
         }
@@ -194,8 +200,6 @@ fn solve_mazes(mazes: &Vec<Vec<Vec<char>>>) -> usize {
             }
 
             dists.insert(a.clone(), g);
-
-            q.retain(|Reverse(MultiMazeNode(x, _))| *x != a);
 
             q.push(Reverse(MultiMazeNode(
                 a.clone(),

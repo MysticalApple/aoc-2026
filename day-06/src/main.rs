@@ -60,7 +60,7 @@ fn main() {
         light = next[0];
     }
 
-    println!("Center: {}", light);
+    println!("{}", light);
 
     let known: HashMap<u32, (usize, usize)> =
         HashMap::from([(1, (47, 30)), (2, (29, 59)), (3, (56, 35))]);
@@ -91,9 +91,9 @@ fn main() {
         }
     }
 
-    let pos = trilaterate(&conns, &corners, 2026);
+    let pos = trilaterate(&conns, &corners, 2026).into_iter().next().unwrap();
 
-    println!("2026 at {:?}", pos);
+    println!("{},{}", pos.0, pos.1);
 }
 
 fn trilaterate(

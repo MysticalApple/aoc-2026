@@ -26,12 +26,12 @@ fn main() {
     let password1: String = (start - 1..start - 1 + length)
         .map(|i| at_index(seed, i))
         .collect();
-    println!("Password 1: {}", password1);
+    println!("{}", password1);
 
     let password2: String = (100000000000000 + start - 1..100000000000000 + start - 1 + length)
         .map(|i| at_index(seed, i))
         .collect();
-    println!("Password 2: {}", password2);
+    println!("{}", password2);
 }
 
 /* Find nearest T_n <= i - l

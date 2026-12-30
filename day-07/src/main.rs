@@ -227,7 +227,7 @@ fn main() {
         .filter(|r| r[get_id("SHOVEL")] == Point(1., 1.))
         .next()
     {
-        Some(r) => println!("SHOVEL: {:?}", r.last().unwrap()),
+        Some(r) => println!("{},{}", r.last().unwrap().0 as isize, r.last().unwrap().1 as isize),
         None => println!("Could not find shovel."),
     }
 
@@ -237,7 +237,7 @@ fn main() {
         .filter(|r| r[get_id("X")] == Point(1., 1.))
         .next()
     {
-        Some(r) => println!("X: {:?}", r.last().unwrap()),
+        Some(r) => println!("{},{}", r.last().unwrap().0 as isize, r.last().unwrap().1 as isize),
         None => println!("Could not find X."),
     }
 }

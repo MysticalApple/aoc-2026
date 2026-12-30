@@ -35,12 +35,12 @@ fn main() {
         circuit = new_circuit;
     }
 
-    print_circuit(&circuit);
-    println!("Print time: {}", get_print_time(&circuit));
+    // print_circuit(&circuit);
+    println!("{}", get_print_time(&circuit));
     // println!("Unknowns: {}", count_unknowns(&circuit));
 
     /* Part 2 */
-    println!();
+    // println!();
 
     // println!("{:?}", nodes);
     // print_adjs(&adjs);
@@ -55,9 +55,9 @@ fn main() {
 
     // println!("{} chains: {:?}", chains.len(), chains);
     circuit = make_circ_from_adj_list((circuit.len(), circuit[0].len()), &adjs);
-    print_circuit(&circuit);
+    // print_circuit(&circuit);
 
-    println!("Print time: {}", get_print_time(&circuit));
+    println!("{}", get_print_time(&circuit));
 }
 
 fn make_adj_list(circ: &Vec<Vec<char>>) -> HashMap<(i32, i32), Vec<((i32, i32), bool)>> {
@@ -423,11 +423,11 @@ fn get_print_time(circ: &Vec<Vec<char>>) -> u64 {
         .sum::<u64>()
 }
 
-fn print_circuit(circ: &Vec<Vec<char>>) {
-    for l in circ.iter() {
-        println!("{}", l.into_iter().collect::<String>())
-    }
-}
+// fn print_circuit(circ: &Vec<Vec<char>>) {
+//     for l in circ.iter() {
+//         println!("{}", l.into_iter().collect::<String>())
+//     }
+// }
 
 // fn count_obstructions(circ: &Vec<Vec<char>>) -> usize {
 //     circ.iter()

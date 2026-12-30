@@ -7,9 +7,13 @@ fn main() {
     let args: Vec<String> = env::args().collect();
     let f = fs::File::open(&args[1]).unwrap();
 
-    let mut sum: usize = 0;
+    let lines = BufReader::new(f)
+        .lines()
+        .map_while(Result::ok)
+        .collect::<Vec<String>>();
 
-    for code in BufReader::new(f).lines().map_while(Result::ok) {
+    let mut sum: usize = 0;
+    for code in lines.iter() {
         for i in 1..=code.len() {
             if is_solvable(code.as_str(), i) {
                 sum += i;
@@ -19,6 +23,14 @@ fn main() {
     }
 
     println!("{}", sum);
+
+    let code = lines.join("");
+    for i in 1..=code.len() {
+        if is_solvable(code.as_str(), i) {
+            println!("{}", i);
+            break;
+        }
+    }
 }
 
 fn is_solvable(code: &str, n: usize) -> bool {
@@ -30,7 +42,5 @@ fn is_solvable(code: &str, n: usize) -> bool {
         }
     }
 
-    return v.iter().all(|x| {
-        x.iter().all(|c| {*c == x[0]})
-    })
+    return v.iter().all(|x| x.iter().all(|c| *c == x[0]));
 }
